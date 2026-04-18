@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashoka Properties (A UNIT OF ASHOKASMART LLP)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- COLOR VARIABLES --- */
+        :root { 
+            --primary: #dc2626; /* Ashoka Red */
+            --dark: #0f172a;    /* Navy Slate */
+            --light: #f8fafc;   /* Light Grey Background */
+            --white: #ffffff;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--white); 
+            color: var(--dark); 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* --- LOGO COLOR FILTERS (CSS MAGIC) --- */
+        .logo-red {
+            filter: brightness(0) saturate(100%) invert(24%) sepia(87%) saturate(3502%) hue-rotate(347deg) brightness(92%) contrast(91%);
+        }
+        .logo-white {
+            filter: brightness(0) invert(1);
+        }
+
+        /* --- ADVANCED NAVBAR --- */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+        
+        /* --- PARALLAX HERO --- */
+        .hero-section {
+            background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(255,255,255,0.95) 30%, rgba(255,255,255,0.7) 60%, rgba(255,255,255,0) 100%);
+        }
+
+        /* --- TIMELINE ANIMATION --- */
+        .timeline-line {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 100%; background-color: #e2e8f0; z-index: 0;
+        }
+        @media (max-width: 768px) { .timeline-line { left: 20px; } }
+
+        /* --- CARD ANIMATIONS --- */
+        .service-card {
+            background: white; border: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        .service-icon { transition: transform 0.5s ease; }
+        .service-card:hover .service-icon { transform: rotateY(180deg); background: var(--primary); color: white; }
+
+        /* --- BUTTON SHINE --- */
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); animation: shine 3s infinite;
+        }
+        @keyframes shine { 100% { left: 150%; } }
+
+        /* --- SUCCESS POPUP --- */
+        #success-popup {
+            opacity: 0; visibility: hidden; transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        #success-popup.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header id="navbar" class="fixed top-0 w-full z-[100] px-6 py-4 transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center bg-white/90 backdrop-blur-xl rounded-full px-8 py-3 shadow-lg border border-white/50">
+            
+            <a href="#home" class="flex items-center gap-3 group">
+                <img src="https://res.cloudinary.com/dtdcktrms/image/upload/q_auto/f_auto/v1775994597/copy_of_whatsapp_image_2026-04-12_at_160448_kafxx2_1261b3.png" 
+                     alt="Ashoka Properties Logo" 
+                     class="w-12 h-12 object-contain logo-red group-hover:scale-110 transition duration-300">
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter text-slate-900 leading-none">ASHOKA PROPERTIES</span>
+                    <span class="text-[8px] font-bold uppercase tracking-[0.2em] text-red-600">A Unit of AshokaSmart LLP</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-slate-600">
+                <a href="#home" class="hover:text-red-600 transition relative group">Home</a>
+                <a href="#about" class="hover:text-red-600 transition relative group">Legacy</a>
+                <a href="#journey" class="hover:text-red-600 transition relative group">Journey</a>
+                <a href="#services" class="hover:text-red-600 transition relative group">Assets</a>
+                <a href="#investors" class="hover:text-red-600 transition relative group text-red-600">Investors</a>
+                <a href="#contact" class="hover:text-red-600 transition relative group">Contact</a>
+            </nav>
+
+            <div class="hidden lg:flex gap-4">
+                <a href="tel:+919350974852" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-900 hover:text-red-600 transition">
+                    <i class="fas fa-phone-alt"></i> +91 93509 74852
+                </a>
+                <a href="#contact" class="bg-slate-900 text-white px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-red-600 transition shadow-xl btn-shine">
+                    Enquire Now
+                </a>
+            </div>
+
+            <button class="lg:hidden text-2xl text-slate-900 focus:outline-none" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="menu-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[110] hidden opacity-0 transition-opacity duration-300" onclick="toggleMenu()"></div>
+    
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-white z-[120] transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="flex justify-between items-center p-6 border-b border-slate-100 bg-slate-50">
+            <div class="flex items-center gap-3">
+                <img src="https://res.cloudinary.com/dtdcktrms/image/upload/q_auto/f_auto/v1775994597/copy_of_whatsapp_image_2026-04-12_at_160448_kafxx2_1261b3.png" 
+                     alt="Ashoka Properties Logo" 
+                     class="w-10 h-10 object-contain logo-red">
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tighter text-slate-700 leading-none">ASHOKA</span>
+                    <span class="text-[7px] font-bold uppercase tracking-[0.2em] text-red-600">A Unit of AshokaSmart LLP</span>
+                </div>
+            </div>
+            <button onclick="toggleMenu()" class="text-2xl text-slate-400 hover:text-red-600 transition"><i class="fas fa-times"></i></button>
+        </div>
+
+        <nav class="flex flex-col p-8 gap-6 flex-grow overflow-y-auto">
+            <a href="#home" class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-slate-700 hover:text-red-600 transition" onclick="toggleMenu()"><i class="fas fa-home w-6 text-red-600/20"></i> Home</a>
+            <a href="#about" class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-slate-700 hover:text-red-600 transition" onclick="toggleMenu()"><i class="fas fa-landmark w-6 text-red-600/20"></i> Legacy</a>
+            <a href="#journey" class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-slate-700 hover:text-red-600 transition" onclick="toggleMenu()"><i class="fas fa-route w-6 text-red-600/20"></i> Journey</a>
+            <a href="#services" class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-slate-700 hover:text-red-600 transition" onclick="toggleMenu()"><i class="fas fa-building w-6 text-red-600/20"></i> Assets</a>
+            <a href="#investors" class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-red-600 transition" onclick="toggleMenu()"><i class="fas fa-chart-line w-6 text-red-600/20"></i> Investors</a>
+            <a href="#contact" class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-slate-700 hover:text-red-600 transition" onclick="toggleMenu()"><i class="fas fa-envelope w-6 text-red-600/20"></i> Contact Us</a>
+
+            <div class="mt-8">
+                <a href="https://wa.me/919350974852?text=Hi%20Ashoka%20Properties,%20I%20visited%20your%20website%20and%20want%20to%20know%20more." target="_blank" class="block w-full py-4 text-center bg-green-50 text-green-600 border border-green-200 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-green-600 hover:text-white transition">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp Us
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-8 bg-slate-50 border-t border-slate-100 mt-auto">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Direct Support</p>
+            <a href="tel:+919350974852" class="flex items-center gap-3 text-slate-900 font-bold mb-3 hover:text-red-600 transition"><i class="fas fa-phone-alt text-red-600"></i> +91 93509 74852</a>
+            <a href="mailto:ashoka.property773@gmail.com" class="flex items-center gap-3 text-slate-600 text-sm font-medium hover:text-red-600 transition"><i class="fas fa-envelope text-red-600"></i> ashoka.property773@...</a>
+        </div>
+    </div>
+
+    <section id="home" class="hero-section min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 hero-overlay z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-20 grid lg:grid-cols-2 gap-12 w-full pt-20">
+            <div data-aos="fade-right" data-aos-duration="1200">
+                <div class="inline-flex items-center gap-2 bg-red-50 border border-red-100 px-4 py-1.5 rounded-full mb-8">
+                    <span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-600">Leading Sonepat Since 2009</span>
+                </div>
+                
+                <h1 class="text-6xl lg:text-8xl font-black text-slate-900 leading-[0.9] mb-8 font-serif tracking-tight">
+                    Premium <br> <span class="text-red-600 italic">Living</span> Standards.
+                </h1>
+                
+                <p class="text-lg text-slate-500 font-medium mb-12 max-w-md leading-relaxed border-l-4 border-red-600 pl-6">
+                    Mastering the art of real estate in Kundli, Sonepat, and Gurgaon. We specialize in high-yield industrial, commercial, and luxury residential assets.
+                </p>
+                
+                <div class="flex flex-wrap gap-6">
+                    <a href="#services" class="px-10 py-4 bg-slate-900 text-white rounded-full font-bold text-sm hover:bg-red-600 transition shadow-xl transform hover:-translate-y-1 btn-shine">
+                        View Properties
+                    </a>
+                    <a href="https://wa.me/919350974852?text=Hi%20Ashoka%20Properties,%20I%20visited%20your%20website%20and%20want%20to%20know%20more." target="_blank" class="px-10 py-4 bg-white text-slate-900 border border-slate-200 rounded-full font-bold text-sm hover:bg-green-50 hover:text-green-600 hover:border-green-500 transition flex items-center gap-2 shadow-sm">
+                        <i class="fab fa-whatsapp text-green-500 text-lg"></i> WhatsApp Us
+                    </a>
+                </div>
+
+                <div class="mt-16 flex gap-8 opacity-70 hover:opacity-100 transition duration-500">
+                    <div><p class="text-3xl font-black text-slate-900">1.2K</p><p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Deals Done</p></div>
+                    <div class="w-px h-10 bg-slate-300"></div>
+                    <div><p class="text-3xl font-black text-slate-900">15+</p><p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Years Exp.</p></div>
+                    <div class="w-px h-10 bg-slate-300"></div>
+                    <div><p class="text-3xl font-black text-slate-900">100%</p><p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Verified</p></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
+            <a href="#about"><i class="fas fa-chevron-down text-slate-400 text-2xl hover:text-red-600"></i></a>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="relative" data-aos="zoom-in">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-red-50 rounded-full blur-3xl z-0"></div>
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800" class="rounded-[40px] shadow-2xl relative z-10 border-[10px] border-white">
+                <div class="absolute -bottom-10 -right-10 bg-white p-6 rounded-2xl shadow-xl z-20 max-w-[200px] border border-slate-50 hidden md:block" data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Customer First</p>
+                    <p class="text-slate-900 font-serif italic font-bold">"We build trust, not just buildings."</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-left">
+                <h2 class="text-red-600 font-bold uppercase tracking-[0.4em] text-xs mb-4">Our Philosophy</h2>
+                <h3 class="text-5xl font-serif font-bold text-slate-900 mb-8 leading-tight">
+                    Strategic Real Estate <br> <span class="italic text-slate-400">Consultancy.</span>
+                </h3>
+                <p class="text-lg text-slate-600 leading-relaxed mb-6">
+                    Based at <strong>Shop No. 28, Club Road, TDI City Kundli</strong>, <strong>Ashoka Properties (A UNIT OF ASHOKASMART LLP)</strong> has been the region's most trusted name since 2009. We don't just facilitate transactions; we provide deep market intelligence for high-value investments.
+                </p>
+                <a href="#services" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-red-600 border-b-2 border-red-600 pb-1 hover:text-slate-900 hover:border-slate-900 transition">
+                    Explore Our Expertise <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="py-32 bg-slate-50 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <p class="text-red-600 font-bold uppercase tracking-[0.4em] text-xs mb-4">Our History</p>
+                <h3 class="text-5xl font-serif font-bold text-slate-900">15 Years of Excellence.</h3>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line"></div>
+                <div class="relative z-10 mb-20 md:flex justify-between items-center group w-full">
+                    <div class="md:w-5/12 text-right order-1 md:order-1 pr-8" data-aos="fade-right">
+                        <h4 class="text-6xl font-black text-slate-200 mb-[-20px] relative z-0">2009</h4>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 relative z-10 group-hover:-translate-y-2 transition duration-300">
+                            <h5 class="text-xl font-bold text-red-600 mb-2">The Beginning</h5>
+                            <p class="text-slate-500 text-sm">Founded in Kundli with a vision to organize the unorganized property market in Sonepat.</p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-red-600 rounded-full border-4 border-white shadow-lg absolute left-[20px] md:left-1/2 transform md:-translate-x-1/2 order-2"></div>
+                    <div class="md:w-5/12 order-3 md:order-3"></div>
+                </div>
+
+                <div class="relative z-10 mb-20 md:flex justify-between items-center group w-full">
+                    <div class="md:w-5/12 order-1 md:order-1"></div>
+                    <div class="w-8 h-8 bg-white border-4 border-red-600 rounded-full shadow-lg absolute left-[20px] md:left-1/2 transform md:-translate-x-1/2 order-2"></div>
+                    <div class="md:w-5/12 text-left order-3 md:order-3 pl-8 md:pl-0" data-aos="fade-left">
+                        <h4 class="text-6xl font-black text-slate-200 mb-[-20px] relative z-0 text-right md:text-left">2015</h4>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 relative z-10 group-hover:-translate-y-2 transition duration-300">
+                            <h5 class="text-xl font-bold text-red-600 mb-2">Expansion Phase</h5>
+                            <p class="text-slate-500 text-sm">Partnered with major developers in TDI City. Expanded portfolio to include Industrial & Commercial zones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 md:flex justify-between items-center group w-full">
+                    <div class="md:w-5/12 text-right order-1 md:order-1 pr-8" data-aos="fade-right">
+                        <h4 class="text-6xl font-black text-slate-200 mb-[-20px] relative z-0">2026</h4>
+                        <div class="bg-slate-900 p-8 rounded-2xl shadow-xl border border-slate-800 relative z-10 group-hover:-translate-y-2 transition duration-300">
+                            <h5 class="text-xl font-bold text-white mb-2">Ashoka Properties</h5>
+                            <p class="text-slate-400 text-sm">Leading the market with 1.2K+ happy families and a verified portfolio worth ₹500 Cr+.</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 bg-slate-900 rounded-full border-4 border-white shadow-lg absolute left-[16px] md:left-1/2 transform md:-translate-x-1/2 order-2 flex items-center justify-center text-white text-xs"><i class="fas fa-star"></i></div>
+                    <div class="md:w-5/12 order-3 md:order-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                <p class="text-red-600 font-bold uppercase tracking-[0.4em] text-xs mb-4">Our Portfolio</p>
+                <h3 class="text-5xl font-serif font-bold text-slate-900">Curated Opportunities.</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card p-10 rounded-[30px]" data-aos="fade-up">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-8 service-icon"><i class="fas fa-industry"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Industrial Land</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Expansive plots for manufacturing & logistics near KMP Expressway & NH-44.</p>
+                    <button onclick="autoFillContact('Industrial Land')" class="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-red-600 transition">Check Availability →</button>
+                </div>
+
+                <div class="service-card p-10 rounded-[30px]" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-8 service-icon"><i class="fas fa-home"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Luxury Floors</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Ready-to-move builder floors in TDI City. Modular kitchens, stilt parking.</p>
+                    <button onclick="autoFillContact('Builder Floors')" class="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-red-600 transition">View Floor Plans →</button>
+                </div>
+
+                <div class="service-card p-10 rounded-[30px]" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-8 service-icon"><i class="fas fa-store"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Commercial Hubs</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">High-visibility showrooms and SCO plots on the main highway for retail brands.</p>
+                    <button onclick="autoFillContact('Commercial Retail')" class="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-red-600 transition">Get Pricing →</button>
+                </div>
+
+                <div class="service-card p-10 rounded-[30px]" data-aos="fade-up">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-8 service-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Residential Plots</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Freehold plots in Jindal Global City and Sector 35. Build your dream villa.</p>
+                    <button onclick="autoFillContact('Residential Plots')" class="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-red-600 transition">View Map →</button>
+                </div>
+
+                <div class="service-card p-10 rounded-[30px]" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-8 service-icon"><i class="fas fa-seedling"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Agricultural Land</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Fertile land parcels for organic farming or farmhouse investments.</p>
+                    <button onclick="autoFillContact('Agricultural Land')" class="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-red-600 transition">Explore Deals →</button>
+                </div>
+
+                <div class="service-card p-10 rounded-[30px]" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-8 service-icon"><i class="fas fa-briefcase"></i></div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Office Spaces</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Plug-and-play office setups for Startups and IT firms near Delhi border.</p>
+                    <button onclick="autoFillContact('Office Spaces')" class="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-red-600 transition">Rent / Buy →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="investors" class="py-32 bg-slate-900 text-white overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+            <div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-red-600/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-slate-600/10 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-20 items-center">
+            <div data-aos="fade-right">
+                <div class="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 px-4 py-1.5 rounded-full mb-6">
+                    <i class="fas fa-chart-line text-red-500"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-red-400">Investor Insights</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-serif italic mb-8">Exponential <br><span class="font-sans font-black text-white not-italic tracking-tight">Growth.</span></h2>
+                <p class="text-lg text-slate-400 leading-relaxed mb-10">
+                    Kundli and Sonepat are no longer just suburbs; they are Haryana's most lucrative investment corridors. With rapid infrastructure development, early investors are seeing unprecedented capital appreciation.
+                </p>
+                
+                <div class="space-y-8">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-red-500 flex-shrink-0"><i class="fas fa-road"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-1">RRTS & NH-44 Boom</h4>
+                            <p class="text-sm text-slate-400">The Rapid Rail Transit System and expanded highway are historically driving land prices up by 15-20% annually.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-red-500 flex-shrink-0"><i class="fas fa-industry"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-1">High Industrial Demand</h4>
+                            <p class="text-sm text-slate-400">Massive influx of manufacturing and logistics companies creates high rental yield opportunities for plot owners.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative" data-aos="fade-left">
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[40px] shadow-2xl">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">Plot Value Trajectory (Est.)</h4>
+                    
+                    <div class="flex items-end gap-4 h-48 mb-6 border-b border-white/10 pb-4">
+                        <div class="w-1/4 bg-slate-800 rounded-t-lg relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition">2018</div></div>
+                        <div class="w-1/4 bg-slate-700 h-[40%] rounded-t-lg relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition">2021</div></div>
+                        <div class="w-1/4 bg-red-900/50 h-[70%] rounded-t-lg relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold opacity-0 group-hover:opacity-100 transition">2024</div></div>
+                        <div class="w-1/4 bg-red-600 h-[100%] rounded-t-lg relative group shadow-[0_0_20px_rgba(220,38,38,0.4)]"><div class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold text-red-400">2026</div></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-3xl font-black text-white">2X</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Capital Appreciation</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-black text-white">8-12%</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Avg. Rental Yield</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-slate-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-red-600 font-bold uppercase tracking-[0.4em] text-xs mb-20">Client Voices</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white p-10 rounded-[30px] relative shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-50" data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex text-yellow-400 text-sm mb-6"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-lg font-medium text-slate-700 italic mb-8">
+                        "Professional, responsive, and extremely knowledgeable! Ashoka Properties made the entire property buying process in Kundli smooth."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center text-white font-bold">RS</div>
+                        <div>
+                            <p class="font-bold text-slate-900">Ramesh Sharma</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[30px] relative shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-50" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex text-yellow-400 text-sm mb-6"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-lg font-medium text-slate-700 italic mb-8">
+                        "They helped us find the perfect industrial plot near the highway. The transparency in paperwork was impressive."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white font-bold">PY</div>
+                        <div>
+                            <p class="font-bold text-slate-900">Preeti Yadav</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Investor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[30px] relative shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-50" data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex text-yellow-400 text-sm mb-6"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-lg font-medium text-slate-700 italic mb-8">
+                        "Investing from abroad was always a concern until I found Ashoka. Their digital process and clear communication made buying an industrial plot seamless."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center text-slate-900 font-bold">AS</div>
+                        <div>
+                            <p class="font-bold text-slate-900">Amit Singhal</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">NRI Investor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[30px] relative shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-50" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex text-yellow-400 text-sm mb-6"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-lg font-medium text-slate-700 italic mb-8">
+                        "We found our dream builder floor in TDI City through them. The team guided us through every legal check and loan process. Truly exceptional service."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center text-white font-bold">NV</div>
+                        <div>
+                            <p class="font-bold text-slate-900">Neha & Rahul Verma</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Homebuyers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-red-900 rounded-full blur-[150px] opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 relative z-10">
+            <div data-aos="fade-up">
+                <h2 class="text-red-500 font-bold uppercase tracking-[0.4em] text-xs mb-6">Contact Us</h2>
+                <h3 class="text-5xl md:text-7xl font-serif italic mb-10">Let's Discuss <br> Your Vision.</h3>
+                
+                <div class="space-y-10">
+                    <div class="flex items-start gap-6 group cursor-pointer" onclick="window.open('https://maps.google.com/?q=TDI+City+Kundli+Sonepat')">
+                        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-red-500 text-2xl group-hover:bg-red-600 group-hover:text-white transition"><i class="fas fa-map-pin"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Visit Us</h5>
+                            <p class="text-lg font-medium">Shop No. 28, Club Road,<br>TDI City Kundli, Sonepat</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-6">
+                        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-red-500 text-2xl"><i class="fas fa-phone-volume"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Our Direct Lines</h5>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-2">
+                                <a href="tel:+919350974852" class="text-lg font-medium hover:text-red-500 transition">+91 93509 74852</a>
+                                <a href="tel:+919910092536" class="text-lg font-medium text-slate-300 hover:text-red-500 transition">+91 99100 92536</a>
+                                <a href="tel:+919311182344" class="text-lg font-medium text-slate-300 hover:text-red-500 transition">+91 93111 82344</a>
+                                <a href="tel:+919811479097" class="text-lg font-medium text-slate-300 hover:text-red-500 transition">+91 98114 79097</a>
+                                <a href="tel:+919266159111" class="text-lg font-medium text-slate-300 hover:text-red-500 transition">+91 92661 59111</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="mailto:ashoka.property773@gmail.com" class="flex items-start gap-6 group cursor-pointer block">
+                        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-red-500 text-2xl group-hover:bg-blue-500 group-hover:text-white transition"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Email Us</h5>
+                            <p class="text-lg font-medium">ashoka.property773@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white text-slate-900 p-12 rounded-[50px] shadow-2xl relative" data-aos="zoom-in">
+                <div id="success-popup" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-[50px] z-20 flex flex-col items-center justify-center text-center p-8">
+                    <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-4xl mb-6">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-2">Request Sent!</h4>
+                    <p class="text-slate-500 mb-6">Thank you for choosing Ashoka Properties. Our expert will contact you shortly.</p>
+                    <button onclick="closePopup()" class="px-8 py-3 bg-slate-900 text-white rounded-full font-bold text-sm hover:bg-red-600 transition">Close</button>
+                </div>
+
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div>
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Full Name *</label>
+                        <input type="text" required class="w-full bg-slate-50 border-none p-4 rounded-xl focus:ring-2 focus:ring-red-600 transition">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Phone Number *</label>
+                        <input type="tel" required class="w-full bg-slate-50 border-none p-4 rounded-xl focus:ring-2 focus:ring-red-600 transition">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Interest</label>
+                        <select id="property-interest" class="w-full bg-slate-50 border-none p-4 rounded-xl focus:ring-2 focus:ring-red-600 transition text-slate-600 font-bold">
+                            <option value="General Enquiry">General Enquiry</option>
+                            <option value="Industrial Land">Industrial Land</option>
+                            <option value="Builder Floors">Builder Floors</option>
+                            <option value="Commercial Retail">Commercial Retail</option>
+                            <option value="Residential Plots">Residential Plots</option>
+                            <option value="Agricultural Land">Agricultural Land</option>
+                            <option value="Office Spaces">Office Spaces</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Message</label>
+                        <textarea rows="4" class="w-full bg-slate-50 border-none p-4 rounded-xl focus:ring-2 focus:ring-red-600 transition"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-red-600 text-white py-5 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-slate-900 transition shadow-lg btn-shine">
+                        Send Enquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-20 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://res.cloudinary.com/dtdcktrms/image/upload/q_auto/f_auto/v1775994597/copy_of_whatsapp_image_2026-04-12_at_160448_kafxx2_1261b3.png" 
+                             alt="Ashoka Properties Logo" 
+                             class="w-12 h-12 object-contain logo-white">
+                        <div class="flex flex-col">
+                            <span class="text-2xl font-black text-white tracking-tighter leading-none">ASHOKA PROPERTIES</span>
+                            <span class="text-[8px] font-bold uppercase tracking-[0.2em] text-red-600">A UNIT OF ASHOKASMART LLP</span>
+                        </div>
+                    </div>
+
+                    <p class="max-w-sm text-sm leading-relaxed mb-6">
+                        Delivering excellence in Haryana's real estate market since 2009.
+                    </p>
+                    <div class="space-y-2 text-sm">
+                        <p>Tel: +91 93509 74852 / +91 99100 92536</p>
+                        <p>Tel: +91 93111 82344 / +91 98114 79097</p>
+                        <p>Tel: +91 92661 59111</p>
+                        <a href="mailto:ashoka.property773@gmail.com" class="text-white hover:text-red-600 transition block mt-2">ashoka.property773@gmail.com</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold uppercase text-xs tracking-widest mb-6">Quick Links</h5>
+                    <ul class="space-y-4 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="#home" class="hover:text-red-600 transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-red-600 transition">Legacy</a></li>
+                        <li><a href="#journey" class="hover:text-red-600 transition">History</a></li>
+                        <li><a href="#services" class="hover:text-red-600 transition">Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold uppercase text-xs tracking-widest mb-6">Follow Us</h5>
+                    <div class="flex gap-4">
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center text-[10px] font-bold uppercase tracking-[0.2em]">
+                <p>© 2026 Ashoka Properties (A UNIT OF ASHOKASMART LLP). All Rights Reserved.</p>
+                <p>Designed by Web Intelenet</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Initialize Animations
+        AOS.init({ duration: 1000, once: true, offset: 50 });
+
+        // 2. Sticky Navbar Logic
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2'); nav.classList.remove('py-4');
+                nav.classList.add('glass-nav');
+            } else {
+                nav.classList.add('py-4'); nav.classList.remove('py-2');
+                nav.classList.remove('glass-nav');
+            }
+        });
+
+        // 3. Mobile Menu Toggle function
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const backdrop = document.getElementById('menu-backdrop');
+            
+            if (menu.classList.contains('translate-x-full')) {
+                // Open menu
+                menu.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden'; 
+            } else {
+                // Close menu
+                menu.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // 4. SMART BUTTON LOGIC: Scroll to form and auto-fill the dropdown
+        function autoFillContact(serviceName) {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                const selectElement = document.getElementById('property-interest');
+                selectElement.value = serviceName;
+                selectElement.classList.add('ring-4', 'ring-red-200');
+                setTimeout(() => selectElement.classList.remove('ring-4', 'ring-red-200'), 1500);
+            }, 800);
+        }
+
+        // 5. FORM SUBMISSION LOGIC
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+            document.getElementById('success-popup').classList.add('show');
+            document.getElementById('contactForm').reset(); 
+        }
+
+        // 6. CLOSE POPUP
+        function closePopup() {
+            document.getElementById('success-popup').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
